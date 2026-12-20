@@ -1,6 +1,6 @@
 # Version
-ARG MY_RUST_VERS=1.100.0
-ARG MY_RUST_HASH=6f14b2b4b278ec0d50aa1d69541c304ce0f95e0f6268487aa9924af1c2e9aebe
+ARG MY_RUST_VERS=1.100.1
+ARG MY_RUST_HASH=bdf548b9314415469f081d13981d641e7720fb716ca288af2006993cdf8fd819
 
 # Rust version
 FROM rust:${MY_RUST_VERS}-slim-trixie@sha256:${MY_RUST_HASH}
@@ -45,8 +45,8 @@ RUN cargo install cargo-edit && \
 
 # Install LLVM linker tools
 
-RUN curl -sSf -o /var/tmp/libllvm23.deb http://ftp.debian.org/debian/pool/main/l/llvm-toolchain-23/libllvm23_23.1.5-2_amd64.deb && \
-    curl -sSf -o /var/tmp/llvm-23-linker-tools.deb http://ftp.debian.org/debian/pool/main/l/llvm-toolchain-23/llvm-23-linker-tools_23.1.5-2_amd64.deb && \
+RUN curl -sSf -o /var/tmp/libllvm23.deb http://ftp.debian.org/debian/pool/main/l/llvm-toolchain-23/libllvm23_23.1.8-1_amd64.deb && \
+    curl -sSf -o /var/tmp/llvm-23-linker-tools.deb http://ftp.debian.org/debian/pool/main/l/llvm-toolchain-23/llvm-23-linker-tools_23.1.8-1_amd64.deb && \
     curl -sSf -o /var/tmp/libxml2-16.deb http://ftp.debian.org/debian/pool/main/libx/libxml2/libxml2-16_2.15.4+dfsg-1+b1_amd64.deb && \
     export DEBIAN_FRONTEND=noninteractive && \
     apt-get install -y /var/tmp/libxml2-16.deb /var/tmp/libllvm23.deb /var/tmp/llvm-23-linker-tools.deb && \
