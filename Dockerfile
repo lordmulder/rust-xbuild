@@ -1,6 +1,6 @@
 # Version
-ARG MY_RUST_VERS=1.100.1
-ARG MY_RUST_HASH=bdf548b9314415469f081d13981d641e7720fb716ca288af2006993cdf8fd819
+ARG MY_RUST_VERS=1.101.0
+ARG MY_RUST_HASH=80ef3a39857119e38e07dec5b547e64e0834a0454a94786fd3b4addf82d18f97
 
 # Rust version
 FROM rust:${MY_RUST_VERS}-slim-trixie@sha256:${MY_RUST_HASH}
@@ -44,7 +44,6 @@ RUN cargo install cargo-edit && \
     rm -rf /usr/local/cargo/.global-cache /usr/local/cargo/.package-cache /usr/local/cargo/.package-cache-mutate /usr/local/cargo/registry
 
 # Install LLVM linker tools
-
 RUN curl -sSf -o /var/tmp/libllvm23.deb http://ftp.debian.org/debian/pool/main/l/llvm-toolchain-23/libllvm23_23.1.8-1_amd64.deb && \
     curl -sSf -o /var/tmp/llvm-23-linker-tools.deb http://ftp.debian.org/debian/pool/main/l/llvm-toolchain-23/llvm-23-linker-tools_23.1.8-1_amd64.deb && \
     curl -sSf -o /var/tmp/libxml2-16.deb http://ftp.debian.org/debian/pool/main/libx/libxml2/libxml2-16_2.15.4+dfsg-1+b1_amd64.deb && \
@@ -54,7 +53,7 @@ RUN curl -sSf -o /var/tmp/libllvm23.deb http://ftp.debian.org/debian/pool/main/l
 
 # Install "sysroot" for FreeBSD
 RUN mkdir -p /opt/sysroot/freebsd/i386 /opt/sysroot/freebsd/amd64 && \
-    curl -sSf https://download.freebsd.org/ftp/releases/amd64/15.1-RELEASE/base.txz | tar -C /opt/sysroot/freebsd/amd64 -xJ ./lib ./usr/lib && \
+    curl -sSf https://download.freebsd.org/ftp/releases/amd64/15.2-RELEASE/base.txz | tar -C /opt/sysroot/freebsd/amd64 -xJ ./lib ./usr/lib && \
     curl -sSf https://download.freebsd.org/ftp/releases/i386/14.5-RELEASE/base.txz  | tar -C /opt/sysroot/freebsd/i386  -xJ ./lib ./usr/lib
 
 # Install "sysroot" for NetBSD
